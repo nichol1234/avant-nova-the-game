@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>avant nova</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- GAME STATE 1: Y2K OS & START SCREEN -->
+    <div id="os-desktop" class="game-state">
+        <div id="wallpaper">
+            <img id="hero-art" src="ancover.png" alt="avant nova cover" onerror="this.style.display='none'">
+            <h1 class="game-title">avant nova</h1>
+            <p class="game-tagline">columbia records // midnight upload</p>
+            <div class="start-menu-buttons">
+                <button class="start-btn" data-action="start-game">start</button>
+                <button class="start-btn locked" data-action="chapters" id="chapters-btn">chapters 🔒</button>
+                <button class="start-btn" data-action="characters">characters</button>
+                <button class="start-btn" data-action="credits">credits</button>
+            </div>
+        </div>
+
+        <div id="desktop-icons">
+            <div class="desktop-icon" data-action="file-explorer" title="file explorer">
+                <div class="icon-glyph folder">📁</div>
+                <div class="icon-label">file explorer</div>
+            </div>
+            <div class="desktop-icon" data-action="chrome" title="google chrome">
+                <div class="icon-glyph chrome">🌐</div>
+                <div class="icon-label">google chrome</div>
+            </div>
+            <div class="desktop-icon" data-action="start-menu" title="start">
+                <div class="icon-glyph start">◆</div>
+                <div class="icon-label">start</div>
+            </div>
+        </div>
+
+        <div id="taskbar">
+            <button type="button" id="start-button" class="taskbar-item">start</button>
+            <div id="taskbar-windows"></div>
+            <div id="taskbar-clock"></div>
+        </div>
+
+        <div id="start-menu" class="window hidden">
+            <div class="window-header">
+                <span>start menu</span>
+                <button type="button" class="close-btn" aria-label="close">×</button>
+            </div>
+            <div class="start-menu-items">
+                <div class="menu-item" data-action="start-game">start</div>
+                <div class="menu-item locked" data-action="chapters">chapters 🔒</div>
+                <div class="menu-item" data-action="characters">characters</div>
+                <div class="menu-item" data-action="credits">credits</div>
+            </div>
+        </div>
+
+        <div id="file-explorer" class="window hidden">
+            <div class="window-header">
+                <span>file explorer — ~/masters</span>
+                <button type="button" class="close-btn" aria-label="close">×</button>
+            </div>
+            <div class="file-explorer-content">
+                <div class="file-path">C:\Users\slayr\Documents\AVANT_NOVA_MASTERS\</div>
+                <div class="file-list" id="file-list"></div>
+            </div>
+        </div>
+
+        <div id="sony-panel" class="window hidden">
+            <div class="window-header">
+                <span>sony music entertainment // digital distribution panel</span>
+                <button type="button" class="close-btn" aria-label="close">×</button>
+            </div>
+            <div class="sony-panel-content">
+                <div class="panel-header">
+                    <h2>columbia records export</h2>
+                    <p>drag .wav files into each track slot. choose carefully — duplicates everywhere.</p>
+                </div>
+                <div class="track-slots" id="track-slots"></div>
+                <div class="panel-actions">
+                    <span id="export-status" class="export-status">0 / 6 slots filled</span>
+                    <button type="button" id="export-btn" class="btn-primary" disabled>export to columbia</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="characters-modal" class="window hidden">
+            <div class="window-header">
+                <span>characters</span>
+                <button type="button" class="close-btn" aria-label="close">×</button>
+            </div>
+            <div class="characters-content">
+                <div class="character-card"><h3>slayr</h3><p>producer / artist</p></div>
+                <div class="character-card"><h3>chris marek</h3><p>guitarist / producer</p></div>
+                <div class="character-card"><h3>prettifun</h3><p>featured artist</p></div>
+                <div class="character-card"><h3>nxah</h3><p>producer / collaborator</p></div>
+                <div class="character-card"><h3>m8i</h3><p>anonymous producer</p></div>
+                <div class="character-card"><h3>ezcodylee</h3><p>punk artist</p></div>
+                <div class="character-card"><h3>waera</h3><p>producer / visual artist</p></div>
+                <div class="character-card"><h3>jamie paige</h3><p>sample clearance / artist</p></div>
+            </div>
+        </div>
+
+        <div id="credits-modal" class="window hidden">
+            <div class="window-header">
+                <span>credits</span>
+                <button type="button" class="close-btn" aria-label="close">×</button>
+            </div>
+            <div class="credits-content">
+                <div class="credit-item accordion">
+                    <div class="credit-header">promise</div>
+                    <div class="credit-details">prod. slayr, chris marek, underscores (contains samples of "the peace" by underscores)</div>
+                </div>
+                <div class="credit-item accordion">
+                    <div class="credit-header">switch my swag</div>
+                    <div class="credit-details">ft. prettifun | prod. nxah, vvspipes, slayr</div>
+                </div>
+                <div class="credit-item accordion">
+                    <div class="credit-header">nova</div>
+                    <div class="credit-details">prod. slayr, m8i</div>
+                </div>
+                <div class="credit-item accordion">
+                    <div class="credit-header">i got taste</div>
+                    <div class="credit-details">prod. slayr, chris marek</div>
+                </div>
+                <div class="credit-item accordion">
+                    <div class="credit-header">having anxiety is annoying</div>
+                    <div class="credit-details">prod. slayr, m8i, nxah</div>
+                </div>
+                <div class="credit-item accordion">
+                    <div class="credit-header">raise my voice</div>
+                    <div class="credit-details">prod. slayr, chris marek</div>
+                </div>
+                <div class="credit-item accordion">
+                    <div class="credit-header">birdbrain</div>
+                    <div class="credit-details">prod. slayr, waera (contains samples of "birdbrain" by jamie paige &amp; ok glass)</div>
+                </div>
+                <div class="credit-item accordion">
+                    <div class="credit-header">brain fog (epilogue)</div>
+                    <div class="credit-details">prod. m8i, slayr, waera</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chapters-modal" class="window hidden">
+            <div class="window-header">
+                <span>chapters</span>
+                <button type="button" class="close-btn" aria-label="close">×</button>
+            </div>
+            <div class="chapters-content" id="chapters-list"></div>
+        </div>
+    </div>
+
+    <!-- GAME STATE 2: DISCORD UI ENGINE -->
+    <div id="discord-server" class="game-state hidden">
+        <div class="discord-sidebar" id="discord-sidebar">
+            <div class="server-header">
+                <div class="server-icon">🎸</div>
+                <div class="server-info">
+                    <div class="server-name">slayr's lair // 74,891 members online</div>
+                    <div class="server-members">avant nova server</div>
+                </div>
+            </div>
+            <div class="channels-panel-header mobile-only">
+                <span>channels</span>
+                <button type="button" id="close-channels" class="mobile-close" aria-label="close channels">×</button>
+            </div>
+            <div class="channels">
+                <div class="channel-category">text channels</div>
+                <div class="channel" data-channel="announcements">
+                    <span class="channel-icon">📢</span>
+                    <span class="channel-name">#announcements</span>
+                    <span class="mention-badge hidden" data-badge="announcements">[🔴 0]</span>
+                </div>
+                <div class="channel active" data-channel="general">
+                    <span class="channel-icon">#</span>
+                    <span class="channel-name">#general</span>
+                    <span class="mention-badge hidden" id="general-mentions" data-badge="general">[🔴 0]</span>
+                </div>
+                <div class="channel-category">private</div>
+                <div class="channel" data-channel="files-for-columbia">
+                    <span class="channel-icon">🔒</span>
+                    <span class="channel-name">#files-for-columbia</span>
+                    <span class="mention-badge hidden" data-badge="files-for-columbia">[🔴 0]</span>
+                </div>
+                <div class="channel" data-channel="sessions">
+                    <span class="channel-icon">🔒</span>
+                    <span class="channel-name">#sessions</span>
+                    <span class="mention-badge hidden" data-badge="sessions">[🔴 0]</span>
+                </div>
+                <div class="channel" data-channel="unreleased">
+                    <span class="channel-icon">🔒</span>
+                    <span class="channel-name">#unreleased</span>
+                    <span class="mention-badge hidden" data-badge="unreleased">[🔴 0]</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="discord-main">
+            <div class="discord-header">
+                <button type="button" id="toggle-channels" class="mobile-toggle" aria-label="channels">☰</button>
+                <div class="header-center">
+                    <span id="current-channel-name">#general</span>
+                    <span id="chapter-indicator" class="chapter-indicator"></span>
+                </div>
+                <div class="header-right">
+                    <button type="button" id="chapter-skip-btn" class="skip-btn hidden" aria-label="skip chapter">skip to chapter two</button>
+                    <button type="button" id="toggle-members" class="mobile-toggle" aria-label="members">👥</button>
+                </div>
+            </div>
+            <div class="chat-area" id="chat-area"></div>
+            <div class="chat-input-area">
+                <div class="typing-prompt" id="typing-prompt" aria-live="polite"></div>
+                <div class="typing-progress-wrap hidden" id="typing-progress-wrap">
+                    <div class="typing-progress" id="typing-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="chat-input" placeholder="message #general" autocomplete="off" spellcheck="false" inputmode="text">
+                    <button type="button" id="send-btn">send</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="discord-members" id="discord-members">
+            <div class="members-panel-header">
+                <div class="members-header">online — 74,891</div>
+                <button type="button" id="close-members" class="mobile-close" aria-label="close members">×</button>
+            </div>
+            <div class="member-list">
+                <div class="role-header">host</div>
+                <div class="member online host"><span class="status-dot"></span>slayr</div>
+                <div class="role-header">producers</div>
+                <div class="member online producer"><span class="status-dot"></span>chris marek</div>
+                <div class="member online producer"><span class="status-dot"></span>prettifun</div>
+                <div class="member online producer"><span class="status-dot"></span>nxah</div>
+                <div class="member online producer"><span class="status-dot"></span>M8I</div>
+                <div class="member online producer"><span class="status-dot"></span>ezcodylee</div>
+                <div class="member online producer"><span class="status-dot"></span>waera</div>
+                <div class="member online producer"><span class="status-dot"></span>jamie paige</div>
+                <div class="role-header">online members</div>
+                <div class="member online fan"><span class="status-dot"></span>fanboy_2024</div>
+                <div class="member online fan"><span class="status-dot"></span>beat_head</div>
+                <div class="member online fan"><span class="status-dot"></span>nova_enjoyer</div>
+                <div class="member online fan"><span class="status-dot"></span>teto_pfp</div>
+                <div class="member online fan"><span class="status-dot"></span>airpod_victim</div>
+                <div class="member online fan"><span class="status-dot"></span>columbia_spy</div>
+                <div class="member online fan"><span class="status-dot"></span>+74,870 others</div>
+            </div>
+        </div>
+        <div id="mobile-overlay" class="mobile-overlay hidden"></div>
+        <div id="touch-drag-ghost" class="touch-drag-ghost hidden"></div>
+    </div>
+
+    <!-- dark chapter transition only (no white/red chat popups) -->
+    <div id="game-transition" class="overlay hidden">
+        <div class="transition-container">
+            <h2 id="transition-text"></h2>
+        </div>
+    </div>
+
+    <div id="end-screen" class="overlay hidden">
+        <div class="end-container">
+            <h2 id="end-title">avant nova</h2>
+            <p id="end-subtitle">thank you for playing</p>
+            <button type="button" id="replay-btn" class="btn-primary">return to desktop</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
