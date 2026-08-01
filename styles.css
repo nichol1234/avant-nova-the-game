@@ -880,6 +880,20 @@ body.timer-critical {
     text-transform: lowercase;
 }
 
+.live-hotfix-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    background: rgba(153, 27, 27, 0.22);
+    color: #fecaca;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
 .chat-area {
     flex: 1;
     padding: 16px 18px;
