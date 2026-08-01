@@ -3,20 +3,20 @@
    ============================================================ */
 
 const PACING = {
-    typewriterMs: 28,
-    dialogueGapMin: 90,
-    dialogueGapMax: 140,
-    chapterBreathMs: 240,
-    promptDelayMs: 250,
-    outcomeDelayMs: 180,
-    fanIntervalMs: 900,
-    fanReplyStaggerMs: 140,
-    badgeThrottleMs: 120,
+    typewriterMs: 16,
+    dialogueGapMin: 24,
+    dialogueGapMax: 42,
+    chapterBreathMs: 90,
+    promptDelayMs: 90,
+    outcomeDelayMs: 120,
+    fanIntervalMs: 650,
+    fanReplyStaggerMs: 80,
+    badgeThrottleMs: 90,
     charsPerKey: 1,
-    transitionMs: 420,
-    countdownMs: 120000,
-    panicThresholdMs: 30000,
-    criticalThresholdMs: 15000
+    transitionMs: 180,
+    countdownMs: 14000,
+    panicThresholdMs: 6000,
+    criticalThresholdMs: 3000
 };
 
 const GameState = {
@@ -888,6 +888,7 @@ function switchToDiscord() {
     GameState.lockProgress = 0;
     GameState.timerStart = Date.now();
     chatInput.removeAttribute('readonly');
+    if (sendBtn) sendBtn.disabled = false;
     document.querySelectorAll('.channel').forEach((ch) => ch.classList.remove('active'));
     const general = document.querySelector('[data-channel="general"]');
     if (general) general.classList.add('active');
@@ -897,6 +898,7 @@ function switchToDiscord() {
     stopFanMessageEngine();
     stopPanicEvents();
     stopCountdownTimer();
+    startCountdownTimer();
     startFanMessageEngine();
     if (countdownEl) {
         countdownEl.textContent = '00:00';
@@ -1206,7 +1208,6 @@ function showTypingPrompt(requiredText) {
     GameState.draftText = '';
     GameState.typedIndex = 0;
     GameState.isAwaitingType = true;
-    chatInput.value = '';
     chatInput.classList.remove('ready');
     typingPrompt.innerHTML = `SUGGESTED: '<span class="prompt-line">${escapeHtml(requiredText)}</span>'`;
     typingPrompt.classList.add('active');
@@ -1237,7 +1238,6 @@ function clearTypingPrompt() {
     GameState.isAwaitingType = false;
     typingPrompt.classList.remove('active');
     typingPrompt.textContent = '';
-    chatInput.value = '';
     chatInput.classList.remove('ready');
     if (skipBtn) {
         skipBtn.classList.add('hidden');
@@ -1247,6 +1247,20 @@ function clearTypingPrompt() {
         const wrap = GameState._typingProgressWrap || typingProgress.parentElement;
         if (wrap) wrap.classList.add('hidden');
     }
+}
+
+function normalizeResponseText(text) {
+    return String(text || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+}
+
+function isAcceptedResponse(input, expected) {
+    const inputNorm = normalizeResponseText(input);
+    const expectedNorm = normalizeResponseText(expected);
+    if (!inputNorm || !expectedNorm) return false;
+    return inputNorm === expectedNorm || inputNorm.includes(expectedNorm) || expectedNorm.includes(inputNorm);
 }
 
 function sendMessage() {
@@ -1260,8 +1274,14 @@ function sendMessage() {
         switchChannel(channel);
     }
 
+    if (GameState.isAwaitingType && GameState.requiredResponse && !isAcceptedResponse(typedValue, GameState.requiredResponse)) {
+        triggerGameOver('COLUMBIA LOCKED THE MASTERS', 'the wrong path hit the server. the masters are locked.');
+        return;
+    }
+
     addMessage('slayr', typedValue, true, channel);
     triggerFanReply('general', typedValue);
+    chatInput.value = '';
     clearTypingPrompt();
     if (GameState.lockProgress < 100) {
         GameState.lockProgress = Math.min(100, GameState.lockProgress + 8);
@@ -1276,7 +1296,7 @@ function sendMessage() {
             chatInput.focus();
             completeChapter();
         });
-    }, 1400);
+    }, PACING.outcomeDelayMs);
 }
 
 function getCurrentChapterData() {
@@ -1523,18 +1543,25 @@ function stopPanicEvents() {
     }
 }
 
-function triggerGameOver() {
+function triggerGameOver(title = 'COLUMBIA LOCKED THE MASTERS', subtitle = 'the upload froze. the heist failed. reset and try again.') {
     if (GameState.gameOver) return;
     GameState.gameOver = true;
     stopCountdownTimer();
     stopPanicEvents();
     stopFanMessageEngine();
     clearTypingPrompt();
-    endTitleEl.textContent = 'columbia locked the masters';
-    endSubtitleEl.textContent = 'the upload froze. the heist failed. reset and try again.';
+    if (chatInput) {
+        chatInput.setAttribute('readonly', 'true');
+        chatInput.value = '';
+    }
+    if (sendBtn) {
+        sendBtn.disabled = true;
+    }
+    if (endTitleEl) endTitleEl.textContent = title;
+    if (endSubtitleEl) endSubtitleEl.textContent = subtitle;
     endScreen.classList.remove('hidden');
     endScreen.querySelector('.end-container').classList.add('game-over');
-    showTransition('columbia locked the masters');
+    showTransition(title.toLowerCase());
 }
 
 /* ---------- BOOT ---------- */
