@@ -3,17 +3,17 @@
    ============================================================ */
 
 const PACING = {
-    typewriterMs: 16,
-    dialogueGapMin: 24,
-    dialogueGapMax: 42,
-    chapterBreathMs: 90,
-    promptDelayMs: 90,
-    outcomeDelayMs: 120,
-    fanIntervalMs: 650,
-    fanReplyStaggerMs: 80,
-    badgeThrottleMs: 90,
+    typewriterMs: 48,
+    dialogueGapMin: 70,
+    dialogueGapMax: 120,
+    chapterBreathMs: 140,
+    promptDelayMs: 180,
+    outcomeDelayMs: 180,
+    fanIntervalMs: 1000,
+    fanReplyStaggerMs: 110,
+    badgeThrottleMs: 120,
     charsPerKey: 1,
-    transitionMs: 180,
+    transitionMs: 220,
     countdownMs: 14000,
     panicThresholdMs: 6000,
     criticalThresholdMs: 3000
@@ -1208,8 +1208,9 @@ function showTypingPrompt(requiredText) {
     GameState.draftText = '';
     GameState.typedIndex = 0;
     GameState.isAwaitingType = true;
+    chatInput.value = '';
     chatInput.classList.remove('ready');
-    typingPrompt.innerHTML = `SUGGESTED: '<span class="prompt-line">${escapeHtml(requiredText)}</span>'`;
+    typingPrompt.innerHTML = '<span class="prompt-line">type the response yourself</span>';
     typingPrompt.classList.add('active');
     chatInput.removeAttribute('readonly');
     if (typingProgress) {
@@ -1238,6 +1239,7 @@ function clearTypingPrompt() {
     GameState.isAwaitingType = false;
     typingPrompt.classList.remove('active');
     typingPrompt.textContent = '';
+    chatInput.value = '';
     chatInput.classList.remove('ready');
     if (skipBtn) {
         skipBtn.classList.add('hidden');
